@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Login Page</title>
+</head>
+
+<body>
+
+    <div class="container" id="container">
+
+        <!-- ============ BLACK PANEL INSIDE SAME BOX ============ -->
+        <div class="top-panel">
+            <img src="alazhar.png" alt="logo" class="welcome-logo">
+
+            <h1 class="welcome-title" style="font-size:35px">Welcome my friend!</h1>
+            <p class="welcome-sub">ضع كودك لتدخل للأمتحان</p>
+        </div>
+
+        <!-- ============ LOGIN FORM ONLY ============ -->
+        <div class="form-container sign-in">
+            <form>
+                <h1>Sign In</h1>
+
+                <div class="social-icons">
+                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+                <span>or use your email password</span>
+
+                <input type="email" id="email" value="abdelfattahazzam10@gmail.com" readonly>
+                <input type="password" id="password" placeholder="Password">
+
+                <a href="#">لو مش معاك كود روح المعهد خد كود.........!</a>
+
+                <button type="button" id="signinBtn">Sign In</button>
+
+                <p id="msg"></p>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById("signinBtn").addEventListener("click", function () {
+
+            let password = document.getElementById("password").value.trim();
+            let msg = document.getElementById("msg");
+
+            if (password === "") {
+                msg.textContent = "Please enter your password!";
+                msg.style.color = "red";
+                return;
+            }
+
+            if (
+                password === "10" || password === "20" ||
+                password === "30" || password === "40" ||
+                password === "50" || password === "60" ||
+                password === "70" || password === "80" ||
+                password === "90" || password === "100" ||
+                password === "110" || password === "120" ||
+                password === "130" || password === "140" 
+            ) {
+
+                localStorage.setItem("exam_code", password);
+
+                msg.style.color = "green";
+                msg.textContent = "Correct ✓ Redirecting...";
+
+                setTimeout(() => {
+                    window.location.href = "exam.html";
+                }, 800);
+
+            } else {
+                msg.style.color = "red";
+                msg.textContent = "Wrong code!";
+            }
+
+        });
+    </script>
+
+</body>
+</html>

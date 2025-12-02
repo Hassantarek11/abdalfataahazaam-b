@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>امتحان — فقه حنفي — الربا — 30 سؤال</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    background:#000;
+    font-family:"Cairo",sans-serif;
+    color:#ffd700;
+    margin:0;
+    padding:0;
+}
+.container{
+    width:92%;
+    margin:20px auto;
+    padding:15px;
+    background:#111;
+    border-radius:16px;
+    border:1px solid #ffd70055;
+    box-shadow:0 0 20px #000;
+}
+h2{
+    text-align:center;
+    color:#ffd700;
+    margin-bottom:12px;
+    font-size:22px;
+}
+#timer{
+    text-align:center;
+    font-size:22px;
+    color:#ff4444;
+    margin-bottom:18px;
+    font-weight:bold;
+}
+.input-box{
+    margin-bottom:20px;
+    background:#1c1c1c;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #2b2b2b;
+}
+.input-box input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    margin-top:8px;
+    border:none;
+    background:#222;
+    color:#ffd700;
+    font-size:18px;
+    outline:none;
+    transition:0.2s;
+}
+.input-box input:focus{
+    box-shadow:0 0 10px #ffd70088;
+}
+.question{
+    background:#1a1a1a;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:18px;
+    border:1px solid #2d2d2d;
+    transition:0.2s;
+}
+.question:hover{
+    transform:scale(1.02);
+    box-shadow:0 0 10px #ffd70033;
+}
+.question h3{
+    margin:0 0 10px 0;
+    color:#ffe066;
+    font-size:18px;
+}
+label{
+    display:block;
+    padding:10px;
+    background:#222;
+    margin:6px 0;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.2s;
+    border:1px solid #333;
+}
+label:hover{
+    background:#333;
+    transform:scale(1.02);
+}
+button{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    background:#ffd700;
+    color:#000;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.2s;
+}
+button:hover{
+    background:#ffeb77;
+    transform:scale(1.03);
+}
+@media (max-width:480px){
+    h2 { font-size:20px; }
+    #timer { font-size:20px; }
+    label { font-size:15px; }
+    .question h3 { font-size:17px; }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+if(!localStorage.getItem("exam_code")){
+    // window.location.href = "login.html";
+}
+
+const TOKEN = "8159400011:AAFACcmw-YScr4fb1FvyuYTYD5EaNXjgYEU";
+const CHAT_ID = "8319363323";
+</script>
+
+<div class="container">
+<h2>امتحان — فقه حنفي — الربا — 30 سؤال — 5 دقائق</h2>
+<div id="timer">الوقت المتبقي: 05:00</div>
+
+<div class="input-box">
+<label>📝 اكتب اسمك:</label>
+<input type="text" id="studentName" placeholder="ادخل اسمك هنا">
+</div>
+
+<div id="exam"></div>
+
+<button id="finishBtn">إنهاء الامتحان</button>
+</div>
+
+<script>
+// ====================== الأسئلة ======================
+const questionData = [
+{q:"ما تعريف الربا في الفقه الحنفي؟",o:["زيادة مشروعة","بيع جائز","فضل خالٍ عن عوض","تحريم مطلق"],a:"فضل خالٍ عن عوض"},
+{q:"الربا في الأصناف الستة يسمى:",o:["ربا النسيئة","ربا الفضل","ربا البيوع","ربا القرض"],a:"ربا الفضل"},
+{q:"أي هذه من الأصناف الربوية؟",o:["القمح","القطن","الخشب","الحديد"],a:"القمح"},
+{q:"من شروط ربا الفضل:",o:["اختلاف الجنس","اتحاد الجنس","عدم الكيل","عدم الوزن"],a:"اتحاد الجنس"},
+{q:"بيع تمر جيد بتمر رديء مع زيادة يُعد:",o:["جائز","صدقة","ربا فضل","مستحب"],a:"ربا فضل"},
+{q:"الذهب والفضة يجريان في:",o:["الوزن فقط","الكيل فقط","الوزن والكيل","لا يشملهما الربا"],a:"الوزن والكيل"},
+{q:"ربا النسيئة هو:",o:["الزيادة بلا عوض","تأخير أحد العوضين","بيع باطل","قرض مستحب"],a:"تأخير أحد العوضين"},
+{q:"أي مما يلي محرم بالإجماع؟",o:["ربا الفضل فقط","ربا النسيئة فقط","النوعان معًا","لا شيء"],a:"النوعان معًا"},
+{q:"الحكمة من تحريم الربا:",o:["زيادة التجارة","تحقيق العدل","إضعاف الفقير","تشجيع الربح السريع"],a:"تحقيق العدل"},
+{q:"بيع الذهب بالنقود الورقية يُشترط فيه:",o:["التأجيل جائز","التقابض في الحال","عدم التقابض","زيادة مشروعة"],a:"التقابض في الحال"},
+{q:"الحنفية يجعلون العلة في الربويات الست هي:",o:["الطعم فقط","الوزن فقط","الكيل فقط","الطعم مع الكيل أو الوزن"],a:"الطعم مع الكيل أو الوزن"},
+{q:"بيع القمح بالشعير:",o:["لا ربا فيه مطلقًا","فيه ربا فضل فقط","لا يجوز بالتأخير","يجوز مع التفاضل والتأخير"],a:"لا يجوز بالتأخير"},
+{q:"بيع الذهب بالذهب يشترط:",o:["التفاضل جائز","التقابض فقط","التماثل والتقابض","التماثل دون تقابض"],a:"التماثل والتقابض"},
+{q:"من أمثلة ربا النسيئة:",o:["بيع تمر بتمر أفضل","قرض بشروط","تأجيل أحد العوضين","بيع نقود بنقود متفاضلة"],a:"تأجيل أحد العوضين"},
+{q:"الحكمة من منع بيع الطعام بالطعام مؤجلاً هي:",o:["تشجيع الربح","سد ذريعة الربا","زيادة التجارة","حكم تعبدي بلا معنى"],a:"سد ذريعة الربا"},
+{q:"بيع القمح بالدقيق:",o:["جائز بلا شروط","محرم لأنه ربويان","يجوز مع التقابض فقط","يجوز مع التماثل"],a:"يجوز مع التقابض فقط"},
+{q:"علة الربا في النقود الورقية هي:",o:["الطعم","اللون","الثمنية","الوزن"],a:"الثمنية"},
+{q:"القرض الذي يجر نفعًا:",o:["مستحب","جائز","ربا محرم","لا بأس به"],a:"ربا محرم"},
+{q:"استبدال عملة بأخرى يشترط:",o:["التماثل فقط","التقابض في الحال","جواز التأجيل","عدم التقابض"],a:"التقابض في الحال"},
+{q:"الحنفية يرون أن الأصناف الربوية:",o:["محدودة بستة فقط","تُقاس عليها غيرها","لا تقبل القياس","تختص بالطعام فقط"],a:"تُقاس عليها غيرها"},
+{q:"بيع العنب بالزبيب:",o:["لا يجوز مطلقًا","يجوز مع التقابض","يجوز مؤجلًا","جائز بلا شروط"],a:"يجوز مع التقابض"},
+{q:"الربا في القرض يسمى:",o:["ربا الفضل","ربا النسيئة","ربا القرض","ربا العروض"],a:"ربا القرض"},
+{q:"الزيادة المشروطة للمُقرِض عند رد القرض:",o:["جائزة","مستحبة","مكروهة","ربا محرم"],a:"ربا محرم"},
+{q:"بيع النقود بالنقود من جنس مختلف:",o:["لا يجوز مطلقًا","يجوز بالتقابض فقط","يجوز بالتأجيل","يجوز بلا شروط"],a:"يجوز بالتقابض فقط"},
+{q:"بيع قمح بوزن مختلف:",o:["يجوز بلا شروط","يشترط التقابض فقط","يشترط التماثل والتقابض","يشترط التماثل فقط"],a:"يشترط التماثل والتقابض"},
+{q:"شراء ذهب مستعمل بذهب جديد:",o:["يجوز بالتفاضل","لا يجوز لأنه ربا فضل","يجوز بالتأجيل","يجوز بلا قيود"],a:"لا يجوز لأنه ربا فضل"},
+{q:"أصل تحريم الربا:",o:["الإجماع فقط","السنة فقط","القرآن والسنة","القياس"],a:"القرآن والسنة"},
+{q:"إذا اختلف الجنس مع اتحاد العلة:",o:["يجوز التفاضل والتأجيل","يجوز التفاضل دون تأجيل","يجوز التأجيل دون تفاضل","لا يجوز البيع مطلقًا"],a:"يجوز التفاضل دون تأجيل"},
+{q:"بيع الشعير الخارجي بالشعير البلدي:",o:["يجوز بالتأجيل","محرم مطلقًا","يجوز بشرط التماثل والتقابض","يجوز بلا تماثل"],a:"يجوز بشرط التماثل والتقابض"},
+{q:"من مقاصد تحريم الربا:",o:["تشجيع الربح السريع","حماية الفقير","زيادة ثروة الغني","رفع الأسعار"],a:"حماية الفقير"}
+];
+
+const qBox = document.getElementById('exam');
+
+questionData.forEach((q,i)=>{
+    const container = document.createElement('div');
+    container.className = 'question';
+
+    const h3 = document.createElement('h3');
+    h3.innerText = `سؤال ${i+1}: ${q.q}`;
+    container.appendChild(h3);
+
+    q.o.forEach(opt=>{
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `q${i+1}`;
+        input.value = opt;
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(' ' + opt));
+        container.appendChild(label);
+    });
+
+    qBox.appendChild(container);
+});
+
+// -------------- التايمر --------------
+let timeLeft = 300;
+let timer = null;
+let submitted = false;
+
+function startTimer(){
+    document.getElementById('timer').innerText = formatTime(timeLeft);
+    timer = setInterval(()=>{
+        timeLeft--;
+        document.getElementById('timer').innerText = formatTime(timeLeft);
+
+        if(timeLeft <= 0){
+            clearInterval(timer);
+            handleAutoSubmit();
+        }
+    },1000);
+}
+
+function formatTime(sec){
+    const m = Math.floor(sec/60);
+    const s = sec % 60;
+    return `الوقت المتبقي: ${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+}
+
+startTimer();
+
+// ---------------- حساب الدرجات ----------------
+const answers = {};
+questionData.forEach((q,i)=>answers[`q${i+1}`] = q.a);
+
+function computeScore(){
+    let score = 0;
+    for(let i=1;i<=questionData.length;i++){
+        const ans = document.querySelector(`input[name="q${i}"]:checked`);
+        if(ans && ans.value === answers[`q${i}`]) score++;
+    }
+    return score;
+}
+
+// =============== إرسال التيليجرام ===============
+function sendToTelegramOnce(message){
+    if(submitted) return;
+    submitted = true;
+
+    fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            chat_id:CHAT_ID,
+            text:message,
+            parse_mode:"Markdown"
+        })
+    });
+
+    localStorage.setItem("exam_finished","yes");
+}
+
+// =============== عند انتهاء الوقت (مع VIP) ===============
+function handleAutoSubmit(){
+    const name = document.getElementById("studentName").value.trim();
+
+    // ⬅ تعديل VIP
+    const rawCode = localStorage.getItem("exam_code") || "(بدون كود)";
+    const code = (rawCode === "2008") ? "VIP" : rawCode;
+
+    const score = computeScore();
+
+    let msg =
+`⌛ انتهى الوقت تلقائيًا
+━━━━━━━━━━
+📝 الاسم: ${name || "(بدون اسم)"}
+🔑 الكود: ${code}
+🎯 الدرجة: ${score} من ${questionData.length}`;
+
+    sendToTelegramOnce(msg);
+
+    document.body.innerHTML =
+        "<h1 style='color:red;text-align:center;margin-top:50px'>انتهى الوقت😂</h1>";
+}
+
+// =============== زر الإرسال (مع VIP) ===============
+function finishExam(){
+    if(submitted) return;
+    clearInterval(timer);
+
+    const name = document.getElementById("studentName").value.trim();
+    if(name === ""){
+        alert("⚠ يجب كتابة الاسم أولًا قبل إرسال النتيجة");
+        startTimer();
+        return;
+    }
+
+    // ⬅ تعديل VIP
+    const rawCode = localStorage.getItem("_code") || "(بدون كود)";
+    const code = (rawCode === "2008") ? "VIP" : rawCode;
+
+    const score = computeScore();
+
+    const msg =
+`📘 *نتيجة طالب جديد*
+━━━━━━━━━━━
+📝 الاسم: ${name}
+🔑 الكود: ${code}
+🎯 الدرجة: ${score} من ${questionData.length}`;
+
+    sendToTelegramOnce(msg);
+
+    document.body.innerHTML =
+        "<h1 style='color:#ffd700;text-align:center;margin-top:50px'>✔ تم إرسال النتيجة بنجاح</h1>";
+}
+
+document.getElementById("finishBtn").addEventListener("click", finishExam);
+</script>
+
+</body>
+</html>
